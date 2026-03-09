@@ -1,3 +1,7 @@
+![Java](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot](https://img.shields.io/badge/SpringBoot-3.x-brightgreen)
+![Maven](https://img.shields.io/badge/Maven-Build-blue)
+
 # GitHub Access Report API
 
 A Spring Boot REST API that generates an access report for GitHub repositories in an organization.  
@@ -27,17 +31,15 @@ Controller → Service → Client
 ---
 
 ## API Endpoint
-GET /access-report?org={organization_name}
-Example: http://localhost:8080/access-report?org=spring-projects
----
+## Testing the API
+You can test the API using Postman or cURL.
 
-## Example Response
-```json
-{
-  "user1": ["repo1", "repo2"],
-  "user2": ["repo3"]
-}
-```
+### Using Browser
+http://localhost:8080/access-report?org=spring-projects
+
+### Using Postman
+Method: GET
+http://localhost:8080/access-report?org=spring-projects
 
 ## How to run
 1. Clone the Repo,
