@@ -20,6 +20,18 @@ The API fetches all repositories of an organization and lists which users have a
 
 ---
 
+## Authentication
+
+The application authenticates with GitHub using a **GitHub Personal Access Token (PAT)**.
+The token is configured in the `application.properties` file.
+
+Example configuration:
+github.api.url=https://api.github.com
+github.token=YOUR_GITHUB_PERSONAL_ACCESS_TOKEN
+
+The token is included in the request header when calling the GitHub REST API, allowing the application to securely retrieve repository and collaborator data.
+
+---
 ## Project Architecture
 
 Controller → Service → Client
@@ -49,6 +61,19 @@ http://localhost:8080/access-report?org=spring-projects
 3. Run the application,
 4. Test API in Browser/Postman,
 -> http://localhost:8080/access-report?org=spring-projects
+   
+---
+
+## Assumptions and Design Decisions
+
+- The application uses the GitHub REST API to retrieve repositories and collaborators.
+- Only users returned as collaborators are considered to have repository access.
+- The system aggregates results by mapping each user to the repositories they can access.
+- A layered architecture (Controller → Service → Client) is used to maintain clean and modular code.
+
+---
 
 ## Author
 **R.Sreekishore** 
+
+---
